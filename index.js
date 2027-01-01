@@ -5,7 +5,8 @@ export default function formatBytes(bytes, decimals = 2) {
   if (decimals < 0) decimals = 0
 
   const k = 1024
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const exponent = Math.floor(Math.log(bytes) / Math.log(k))
+  const i = Math.max(0, Math.min(exponent, byteFormats.length - 1))
 
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${byteFormats[i]}`
 }
