@@ -15,3 +15,8 @@ test('formatBytes', () => {
   assert.strictEqual(formatBytes(123456789), '117.74 MB');
   assert.strictEqual(formatBytes(123456789, 0), '118 MB');
 });
+
+test('keeps values outside the unit range in Bytes or YB', () => {
+  assert.strictEqual(formatBytes(0.5), '0.5 Bytes');
+  assert.strictEqual(formatBytes(1024 ** 9), '1024 YB');
+});
